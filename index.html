@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="author" content="Tyler">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Guessing Game</title>
+    <!-- <link href="css/style.css" rel="stylesheet" type="text/css"> -->
+    
+  </head>
+
+  <body>
+    <h1>Guessing Game</h1>
+
+    <div>
+        <p id="results"></p>
+        <script>
+            let cont = "y";
+
+            // Loops the game until the user quits
+            do {
+                // Initializes a random number
+                let randomNumber = Math.floor(Math.random() * 10) +1;
+                let message = "Guess a Number between 1 and 10.";
+                let guess = 0;
+                let counter = 0;
+    
+                // Loops until the user guesses correctly
+                do {
+                    guess = Number(prompt(message))
+                    counter += 1;
+
+                    // Changes the prompt message based on the guess
+                    // Prints a message if the user wins
+                    if (guess < randomNumber) {
+                        message = "Your guess was too low, guess again.";
+                    }
+                    else if (guess > randomNumber) {
+                        message = "Your guess was too high, guess again.";
+                    }
+                    else {
+                        alert(`You guessed it in ${counter} guesses!`);
+                    }
+                } while (guess != randomNumber);
+
+                cont = prompt("Do you want to play again? (y/n)").toLowerCase();
+            } while (cont === "y");
+        </script>
+    </div>
+
+  </body>
+</html>
